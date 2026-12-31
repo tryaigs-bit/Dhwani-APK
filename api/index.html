@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>All modules</title>
+    <link href="images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="scripts/sourceset_dependencies.js" async="async"></script>
+<link href="styles/style.css" rel="Stylesheet">
+<link href="styles/main.css" rel="Stylesheet">
+<link href="styles/prism.css" rel="Stylesheet">
+<link href="styles/logo-styles.css" rel="Stylesheet">
+<link href="ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="ui-kit/ui-kit.min.js" defer="defer"></script>
+<script type="text/javascript" src="dokka-mermaid.js" async="async"></script>
+<link href="images/logo-icon.svg">
+<link href="styles/dokka.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="index.html" tabindex="1">
+                    Jetpack
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Jetpack
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageIds="Jetpack::.ext/allModules///PointingToDeclaration//0">
+  <div class="breadcrumbs"></div>
+  <div class="cover ">
+    <h2 class="">All modules:</h2>
+    <div class="table"><a data-name="-1050529138%2FMain%2F0" anchor-label=":app" id="-1050529138%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="app/index.html">:app</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1050529138%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> The application module — composes feature screens and supplies application-level wiring behind <code class="lang-kotlin">MainActivity</code> and <code class="lang-kotlin">JetpackApp</code>, and owns app-level config (signing, versioning, ProGuard).</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="-92369537%2FMain%2F0" anchor-label=":core:android" id="-92369537%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/android/index.html">:core:android</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-92369537%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> The lowest-level shared module — coroutine/error-handling utilities, dispatcher qualifiers, and extension functions with no UI or domain dependency.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="1265540768%2FMain%2F0" anchor-label=":core:navigation" id="1265540768%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/navigation/index.html">:core:navigation</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1265540768%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Jetpack Navigation 3 multi-back-stack state and a <code class="lang-kotlin">Navigator</code> for changing it. Destination keys implement <code class="lang-kotlin">NavKey</code>; screens register entries in the app’s entry provider.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="317181600%2FMain%2F0" anchor-label=":core:network" id="317181600%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/network/index.html">:core:network</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="317181600%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Retrofit/OkHttp REST client plus connectivity monitoring. An independent option for a plain backend — <code class="lang-kotlin">HomeRepositoryImpl</code> doesn't use it; it syncs through Firestore only.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="464497302%2FMain%2F0" anchor-label=":core:preferences" id="464497302%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/preferences/index.html">:core:preferences</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="464497302%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Type-safe local storage for the user's profile and app settings, backed by a single JSON DataStore file, exposed as <code class="lang-kotlin">Flow</code> for reads and suspend functions for writes.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="106136569%2FMain%2F0" anchor-label=":core:room" id="106136569%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/room/index.html">:core:room</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="106136569%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Local Room storage observed by the Home UI, with metadata used by <code class="lang-kotlin">HomeRepositoryImpl</code> in <code class="lang-kotlin">:data</code> to select pending changes for Firestore sync.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="903690494%2FMain%2F0" anchor-label=":core:testing" id="903690494%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/testing/index.html">:core:testing</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="903690494%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph">Shared JVM test helpers for repositories and ViewModels: <code class="lang-kotlin">MainDispatcherRule</code>, <code class="lang-kotlin">FakeUserPreferencesDataSource</code>, and <code class="lang-kotlin">FakeAuthDataSource</code>.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="471096608%2FMain%2F0" anchor-label=":core:ui" id="471096608%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="core/ui/index.html">:core:ui</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="471096608%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Everything shared across screens — the <code class="lang-kotlin">UiState</code>/<code class="lang-kotlin">StatefulComposable</code> state pattern, the <code class="lang-kotlin">Jetpack*</code> design-system components, <code class="lang-kotlin">JetpackTheme</code>, and Compose/Activity extensions.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="-1984231895%2FMain%2F0" anchor-label=":data" id="-1984231895%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="data/index.html">:data</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1984231895%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Repository implementations that sit between ViewModels and storage/auth sources: Room, JSON DataStore, Firebase Auth and Firestore, with an optional REST source available for extensions. Observable data uses <code class="lang-kotlin">Flow</code>; one-time operations return <code class="lang-kotlin">Result&lt;T&gt;</code>.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="56097383%2FMain%2F0" anchor-label=":feature:auth" id="56097383%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="feature/auth/index.html">:feature:auth</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="56097383%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Email/password and Google sign-in/registration screens, wrapping <code class="lang-kotlin">firebase:auth</code> behind the <code class="lang-kotlin">UiState</code>/<code class="lang-kotlin">StatefulComposable</code> pattern. ViewModels call <code class="lang-kotlin">AuthRepository</code> in <code class="lang-kotlin">:data</code>, which handles authentication and saves the local profile through its data sources.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="-388129008%2FMain%2F0" anchor-label=":feature:home" id="-388129008%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="feature/home/index.html">:feature:home</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-388129008%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> The template's reference feature — a Jetpack list with create/edit/delete, offline support, and background sync. The one feature the <a href="https://github.com/atick-faisal/Jetpack-Android-Starter/blob/e2087f6bbead0df153c2c924b5671b3e7e36f0ca/docs/guide.md">Guide</a> walks through end to end.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="-1396055286%2FMain%2F0" anchor-label=":feature:profile" id="-1396055286%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="feature/profile/index.html">:feature:profile</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1396055286%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Read-only profile display and sign-out, backed by <code class="lang-kotlin">:data</code>'s local-only <code class="lang-kotlin">ProfileRepositoryImpl</code> (DataStore + Firebase Auth, no Room).</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="1022504268%2FMain%2F0" anchor-label=":feature:settings" id="1022504268%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="feature/settings/index.html">:feature:settings</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1022504268%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Theme (light/dark/system + dynamic color), language, and sign-out, shown as a dialog rather than a full screen. <code class="lang-kotlin">SettingsViewModel</code> uses <code class="lang-kotlin">SettingsRepository</code> in <code class="lang-kotlin">:data</code>; theme/color/profile values come from JSON DataStore, while language uses app locales.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="950771872%2FMain%2F0" anchor-label=":firebase:analytics" id="950771872%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="firebase/analytics/index.html">:firebase:analytics</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="950771872%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Crash reporting via Firebase Crashlytics, behind one small abstraction.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="-1413892812%2FMain%2F0" anchor-label=":firebase:auth" id="-1413892812%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="firebase/auth/index.html">:firebase:auth</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1413892812%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Firebase Authentication for email/password and Google credentials, with Credential Manager for saved credentials and Google account selection.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="1352803163%2FMain%2F0" anchor-label=":firebase:firestore" id="1352803163%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="firebase/firestore/index.html">:firebase:firestore</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1352803163%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> The remote sync target for <code class="lang-kotlin">:data</code>'s offline-first <code class="lang-kotlin">home</code> feature — read/write access to a per-user Firestore collection.</p>
+            </span></div>
+        </div>
+      </div>
+<a data-name="885939288%2FMain%2F0" anchor-label=":sync" id="885939288%2FMain%2F0" data-filterable-set=""></a>
+      <div class="table-row table-row_multimodule">
+        <div class="main-subrow ">
+          <div class="w-100"><span class="inline-flex">
+              <div><a href="sync/index.html">:sync</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="885939288%2FMain%2F0"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div><span class="brief-comment">
+              <p class="paragraph"><strong>Purpose:</strong> Implements <code class="lang-kotlin">SyncManager</code> from <code class="lang-kotlin">:data</code> and schedules a <code class="lang-kotlin">WorkManager</code> job. <code class="lang-kotlin">SyncWorker</code> collects the <code class="lang-kotlin">Syncable</code> repository implementation in <code class="lang-kotlin">:data</code>, which pushes then pulls.</p>
+            </span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Made with ❤️ by Atick Faisal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
