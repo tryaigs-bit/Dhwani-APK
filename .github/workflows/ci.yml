@@ -1,0 +1,156 @@
+name: 🚀 Build & Validate
+
+on:
+  repository_dispatch:
+    types: [ libs-versions-updated ]
+  pull_request:
+    paths:
+      - '**/*'
+      - '!**/.github/workflows/**'
+
+permissions:
+  contents: read
+  # Required to upload lint findings to GitHub code scanning.
+  security-events: write
+
+jobs:
+  lint:
+    name: 🔍 Lint & Code Style Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: ✅ Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v6.5.0
+
+      - name: 📜 Copy CI gradle.properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - name: 🏗️ Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: ⚙️ Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+
+      - name: 🧼 Run Spotless Check
+        run: ./gradlew spotlessCheck --init-script gradle/init.gradle.kts --no-configuration-cache
+
+      # The convention plugins are the build's own source code and can break the build for
+      # every module, so they are validated before anything that depends on them runs.
+      - name: 🧩 Check Convention Plugins
+        run: ./gradlew :build-logic:convention:check
+
+  build:
+    name: 🏗️ Build & Test
+    needs: lint  # Only runs if lint passes ✅
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      # Pushes the regenerated Dependency Guard baseline back to Renovate PRs.
+      contents: write
+      # A job-level block replaces the workflow-level one, so the SARIF upload needs this again.
+      security-events: write
+    env:
+      # Renovate PRs come from branches in this repo, never from forks; the repo check is a guard.
+      IS_RENOVATE_PR: ${{ github.event_name == 'pull_request' && github.actor == 'renovate[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: ⬇️ Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          # git-auto-commit-action can only push back from the PR branch itself, not the default
+          # merge ref. Every other run keeps testing the merge result.
+          ref: ${{ env.IS_RENOVATE_PR == 'true' && github.head_ref || '' }}
+
+      - name: 📜 Copy CI gradle.properties
+        run: mkdir -p ~/.gradle && cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+
+      - name: 🏗️ Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: ⚙️ Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+
+      # Detects drift between the release runtime classpath and app/dependencies/. Renovate can't
+      # regenerate the baseline itself, so on its PRs CI does it and commits the result; anywhere
+      # else drift fails the job. Same pattern as Now in Android's Build.yaml.
+      - name: 🔒 Check Dependency Baseline
+        id: dependency_guard
+        continue-on-error: true
+        run: ./gradlew :app:dependencyGuard
+
+      - name: 🚫 Fail on Unrecorded Dependency Change
+        if: steps.dependency_guard.outcome == 'failure' && env.IS_RENOVATE_PR != 'true'
+        run: |
+          echo "::error::Dependency baseline is out of date. If the change is intended, run ./gradlew :app:dependencyGuardBaseline and commit the result."
+          exit 1
+
+      - name: 🔄 Regenerate Dependency Baseline
+        id: dependency_guard_baseline
+        if: steps.dependency_guard.outcome == 'failure' && env.IS_RENOVATE_PR == 'true'
+        run: ./gradlew :app:dependencyGuardBaseline
+
+      # The bot's push does start a new run, but GitHub holds it for manual approval, and Renovate's
+      # daily rewrites bring the prompt back each day. That run would only re-test what the steps
+      # below already test, so [skip ci] stops GitHub from creating it.
+      # https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/skipping-workflow-runs
+      - name: 🤖 Commit Dependency Baseline
+        if: steps.dependency_guard_baseline.outcome == 'success'
+        uses: stefanzweifel/git-auto-commit-action@v7.3.1
+        with:
+          file_pattern: 'app/dependencies/*.txt'
+          commit_message: '📌 chore(deps): update Dependency Guard baseline [no-task] [skip ci]'
+
+      - name: 🧪 Run Unit Tests
+        run: ./gradlew test
+
+      - name: 🔬 Run Custom Lint Check Tests
+        run: ./gradlew :lint:test
+
+      - name: 🔨 Build Project
+        run: ./gradlew build
+
+      # `build` already lints the default variant of every module. This adds the release variant,
+      # which is the one that produces the SARIF report uploaded to code scanning below.
+      - name: 🔍 Run Android Lint
+        run: ./gradlew :app:lintRelease
+
+      - name: 📤 Upload Lint Findings to Code Scanning
+        uses: github/codeql-action/upload-sarif@v4
+        # Report findings even when lint failed the build; that is when they are most useful.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          sarif_file: app/build/reports/lint-results-release.sarif
+          category: lint-app
+
+      # Catches a permission, SDK level or density change that arrived through a dependency
+      # rather than a manifest edit. Update with ./gradlew :app:updateReleaseBadging.
+      - name: 🏷️ Check APK Badging
+        run: ./gradlew :app:checkReleaseBadging
+
+      - name: 📊 Upload Test Results
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: '**/build/test-results/**/*.xml'
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: 📋 Upload Lint Reports
+        uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: lint-reports
+          path: '**/build/reports/lint-results-*'
+          if-no-files-found: ignore
+          retention-days: 7

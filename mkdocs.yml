@@ -1,0 +1,129 @@
+site_name: Jetpack Android Starter
+repo_name: Jetpack-Android-Starter
+repo_url: https://github.com/atick-faisal/Jetpack-Android-Starter
+
+theme:
+  name: material
+  icon:
+    logo: octicons/rocket-24
+  palette:
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      primary: white
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to system preference
+
+  features:
+    - navigation.indexes
+    - navigation.top
+    - content.action.view
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.details
+  - admonition
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - Guide: guide.md
+  - State Management: state-management.md
+  - Navigation: navigation.md
+  - Components: components.md
+  - Data: data.md
+  - Build & Tooling: build-and-tooling.md
+  - Firebase: firebase.md
+  - Troubleshooting: troubleshooting.md
+  - Tooling:
+      - Benchmarks: reference/benchmarks.md
+      - Custom Lint: reference/lint.md
+  - 📚 API Reference: api/index.html
+  - ⚖️ License: license.md
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+not_in_nav: |
+  /data-flow.md
+  /dependency-injection.md
+  /dependency.md
+  /faq.md
+  /fastlane.md
+  /github.md
+  /performance.md
+  /philosophy.md
+  /plugins.md
+  /quick-reference.md
+  /spotless.md
+  /tips.md
+
+# Agent planning state, not documentation (see AGENTS.md › Planning).
+exclude_docs: |
+  /goal.md
+  /features/
+
+extra:
+  consent:
+    title: Cookie consent
+    description: >-
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+  social:
+    - icon: fontawesome/solid/paper-plane
+      link: mailto:atickfaisal@gmail.com
+    - icon: fontawesome/brands/github
+      link: https://github.com/atick-faisal
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/atick-faisal
+    - icon: fontawesome/brands/medium
+      link: https://atickfaisal.medium.com
+    - icon: fontawesome/brands/stack-overflow
+      link: https://stackoverflow.com/users/12737399/atick-faisal
+    - icon: fontawesome/brands/researchgate
+      link: https://scholar.google.com/citations?user=ZiPKjAgAAAAJ&hl=en
+
+hooks:
+  - scripts/docs_hooks.py
+
+plugins:
+  - gh-admonitions
+  - search
+  - tags
+
+copyright: Copyright &copy; 2025 Atick Faisal
